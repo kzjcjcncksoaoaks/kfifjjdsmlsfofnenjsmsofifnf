@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>Политика конфиденциальности — КотоБот (@loveCatsMeow_bot)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("kotobot_privacy_theme");
+        var theme = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+
+        var savedSize = parseInt(localStorage.getItem("kotobot_privacy_font_size"), 10);
+        if (!isNaN(savedSize) && savedSize >= 13 && savedSize <= 21) {
+          document.documentElement.style.setProperty("--doc-font-size", savedSize + "px");
+        }
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --doc-font-size: 15px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-width: 840px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page-bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --surface-alt: #f6f8fc;
+      --surface-hover: #edf1f8;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --accent: #2563eb;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.22);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+      --shadow-pop: 0 14px 36px rgba(15, 23, 42, 0.14);
+      --mark-bg: #fde68a;
+      --mark-text: #111827;
+      --mark-active-bg: #f59e0b;
+      --mark-active-text: #111827;
+      --table-stripe: #f9fafc;
+      --danger: #dc2626;
+      --range-track: #dbe3f0;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #0b0f17;
+      --surface: #121824;
+      --surface-glass: rgba(18, 24, 36, 0.82);
+      --surface-alt: #182030;
+      --surface-hover: #202a3d;
+      --text: #eef2f8;
+      --text-secondary: #9aa6ba;
+      --text-muted: #768399;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #60a5fa;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.26);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.38);
+      --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.55);
+      --mark-bg: #713f12;
+      --mark-text: #fef3c7;
+      --mark-active-bg: #f59e0b;
+      --mark-active-text: #0b0f17;
+      --table-stripe: #151c2a;
+      --danger: #f87171;
+      --range-track: #2b364a;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: manipulation;
+      background-color: var(--page-bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: var(--doc-font-size);
+      line-height: 1.68;
+      background-color: var(--page-bg);
+      color: var(--text);
+      touch-action: pan-y;
+      overscroll-behavior-y: contain;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out);
+    }
+
+    /* Минималистичная верхняя панель */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background-color: var(--surface-glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+      transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Всего 3 аккуратные кнопки справа */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.16s var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    /* Анимация иконки темы */
+    .theme-icon-sun,
+    .theme-icon-moon {
+      position: absolute;
+      transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out);
+    }
+
+    html[data-theme="light"] .theme-icon-sun {
+      opacity: 0;
+      transform: rotate(-45deg) scale(0.6);
+    }
+
+    html[data-theme="light"] .theme-icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="dark"] .theme-icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="dark"] .theme-icon-moon {
+      opacity: 0;
+      transform: rotate(45deg) scale(0.6);
+    }
+
+    /* Полоса прогресса чтения */
+    .read-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Выдвижная панель поиска (появляется только по клику на лупу) */
+    .search-drawer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: max-height 0.28s var(--ease-out), opacity 0.22s var(--ease-out), transform 0.28s var(--ease-out);
+    }
+
+    .search-drawer.open {
+      max-height: 68px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .search-drawer-inner {
+      padding: 0 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input-box {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon-in {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    #search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 38px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #search-input:focus {
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    #search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .btn-clear {
+      position: absolute;
+      right: 7px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-clear.visible {
+      display: inline-flex;
+    }
+
+    .btn-clear:hover {
+      background-color: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .search-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .search-nav.visible {
+      display: flex;
+    }
+
+    .search-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      padding: 0 4px;
+    }
+
+    .search-count.not-found {
+      color: var(--danger);
+    }
+
+    .mini-btn {
+      width: 34px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .mini-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Поповер размера шрифта (открывается по кнопке Aa) */
+    .font-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 16px;
+      width: 270px;
+      padding: 14px 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      transform-origin: top right;
+      pointer-events: none;
+      z-index: 150;
+      transition: opacity 0.22s var(--ease-out), transform 0.24s var(--ease-out), background-color 0.28s ease;
+    }
+
+    .font-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .popover-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .font-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-a {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .slider-a-lg {
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    #font-slider {
+      flex: 1 1 auto;
+      height: 5px;
+      margin: 0;
+      background: var(--range-track);
+      border-radius: 999px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    #font-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-out);
+    }
+
+    #font-slider::-webkit-slider-thumb:active {
+      transform: scale(1.16);
+    }
+
+    #font-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+
+    /* Основной контейнер */
+    .page-shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+
+    .doc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 38px 40px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+      animation: cardEnter 0.45s var(--ease-out) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Шапка документа */
+    .doc-header {
+      padding-bottom: 26px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .doc-title {
+      font-size: calc(var(--doc-font-size) * 1.85);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px 0;
+      color: var(--text);
+    }
+
+    .doc-subtitle {
+      font-size: var(--doc-font-size);
+      color: var(--text-secondary);
+      margin: 0 0 22px 0;
+    }
+
+    .doc-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-item {
+      padding: 11px 13px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.28s ease;
+    }
+
+    .meta-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-value {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* Блок «Главное вкратце» */
+    .summary-box {
+      padding: 20px 22px;
+      background: linear-gradient(135deg, var(--accent-soft), transparent 85%);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .summary-title {
+      font-size: calc(var(--doc-font-size) * 1.06);
+      font-weight: 700;
+      margin: 0 0 11px 0;
+      color: var(--text);
+    }
+
+    .summary-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .summary-box li {
+      margin-bottom: 7px;
+      font-size: calc(var(--doc-font-size) * 0.95);
+    }
+
+    .summary-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Оглавление */
+    .toc {
+      padding: 20px 22px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 30px;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 12px 0;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: calc(var(--doc-font-size) * 0.93);
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.35;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-out);
+    }
+
+    .toc-list a:hover {
+      background-color: var(--surface);
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Разделы политики с плавным появлением при скролле */
+    .policy-section {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 76px;
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), border-color 0.28s ease;
+    }
+
+    .policy-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .policy-section.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .policy-section:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 14px 0;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .policy-section h2 {
+      font-size: calc(var(--doc-font-size) * 1.28);
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .policy-section h3 {
+      font-size: calc(var(--doc-font-size) * 1.04);
+      line-height: 1.4;
+      font-weight: 700;
+      margin: 18px 0 8px 0;
+      color: var(--text);
+    }
+
+    .policy-section p {
+      margin: 0 0 11px 0;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul,
+    .policy-section ol {
+      margin: 8px 0 12px 0;
+      padding-left: 22px;
+    }
+
+    .policy-section li {
+      margin-bottom: 7px;
+    }
+
+    .policy-section li:last-child {
+      margin-bottom: 0;
+    }
+
+    .clause-num {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Таблицы */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(var(--doc-font-size) * 0.93);
+      text-align: left;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color 0.16s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--table-stripe);
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-hover);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Сноска */
+    .note-box {
+      padding: 14px 16px;
+      margin: 14px 0;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: calc(var(--doc-font-size) * 0.94);
+    }
+
+    /* Подсветка поиска */
+    mark.hl {
+      background-color: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 1px 2px;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    mark.hl.hl-active {
+      background-color: var(--mark-active-bg);
+      color: var(--mark-active-text);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    /* Подвал */
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Плавающая кнопка «Наверх» */
+    .fab-top {
+      position: fixed;
+      right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--surface-glass);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      box-shadow: var(--shadow-pop);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.9);
+      pointer-events: none;
+      z-index: 110;
+      transition: opacity 0.25s var(--ease-out), transform 0.28s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .fab-top.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fab-top:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .fab-top:active {
+      transform: scale(0.92);
+    }
+
+    .fab-top svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 720px) {
+      .page-shell {
+        padding: 12px 10px 56px;
+      }
+
+      .doc-card {
+        padding: 22px 18px 26px;
+        border-radius: 16px;
+      }
+
+      .doc-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toc-list {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .topbar-inner {
+        padding: 8px 12px;
+      }
+
+      .search-drawer-inner {
+        padding: 0 12px 10px;
+      }
+
+      .font-popover {
+        right: 12px;
+        width: min(270px, calc(100vw - 24px));
+      }
+
+      th, td {
+        padding: 9px 10px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .doc-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .fab-top {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .doc-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .policy-section.reveal-pending {
+        opacity: 1;
+        transform: none;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Навигация и настройки">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="brand-top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"></path>
+            <path d="M9.5 12.2l1.8 1.8 3.5-3.8"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">КотоБот</span>
+          <span class="brand-sub">Политика конфиденциальности</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-search-toggle" class="icon-btn" title="Поиск по тексту" aria-label="Открыть поиск" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-font-toggle" class="icon-btn" title="Размер шрифта" aria-label="Настройка размера шрифта" aria-expanded="false">
+          Aa
+        </button>
+
+        <button type="button" id="btn-theme-toggle" class="icon-btn" title="Переключить тему" aria-label="Переключить светлую или тёмную тему">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Выпадающая карточка ползунка шрифта -->
+      <div class="font-popover" id="font-popover" role="dialog" aria-label="Размер шрифта">
+        <div class="popover-head">
+          <span class="popover-title">Размер текста</span>
+          <span class="font-pill" id="font-value">15 px</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-a" aria-hidden="true">А</span>
+          <input
+            type="range"
+            id="font-slider"
+            min="13"
+            max="21"
+            step="1"
+            value="15"
+            aria-label="Изменить размер шрифта"
+          >
+          <span class="slider-a slider-a-lg" aria-hidden="true">А</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Выдвижной поиск -->
+    <div class="search-drawer" id="search-drawer" role="search">
+      <div class="search-drawer-inner">
+        <div class="search-input-box">
+          <svg class="search-icon-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Найти в политике..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Поиск по документу"
+          >
+          <button type="button" id="btn-clear" class="btn-clear" title="Очистить" aria-label="Очистить поиск">&times;</button>
+        </div>
+        <div class="search-nav" id="search-nav">
+          <span id="search-count" class="search-count" aria-live="polite"></span>
+          <button type="button" id="btn-prev" class="mini-btn" title="Предыдущее" aria-label="Предыдущее совпадение" disabled>&#9650;</button>
+          <button type="button" id="btn-next" class="mini-btn" title="Следующее" aria-label="Следующее совпадение" disabled>&#9660;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <div class="doc-card">
+      <div class="doc-header">
+        <div class="doc-badge"><span class="badge-dot"></span>Официальный документ · КотоБот</div>
+        <h1 class="doc-title">Политика конфиденциальности</h1>
+        <p class="doc-subtitle">Настоящая Политика конфиденциальности подробно и понятно разъясняет, какие данные получает, хранит и обрабатывает Telegram-бот <strong>КотоБот</strong> (<code>@loveCatsMeow_bot</code>), в каких целях они используются, как защищаются и какие права есть у каждого пользователя.</p>
+
+        <div class="doc-meta">
+          <div class="meta-item">
+            <span class="meta-label">Сервис</span>
+            <span class="meta-value">@loveCatsMeow_bot</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Редакция</span>
+            <span class="meta-value">11 декабря 2026 г.</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Возраст</span>
+            <span class="meta-value">18+</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Правила</span>
+            <span class="meta-value">Команда /rules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h2 class="summary-title">Главное вкратце</h2>
+        <ul>
+          <li><strong>Только необходимые данные:</strong> мы используем базовые идентификаторы Telegram (ID, username, имя) и ваш игровой прогресс внутри бота.</li>
+          <li><strong>Без чувствительных сведений:</strong> мы не собираем и не запрашиваем номер телефона, паспортные данные, платёжные карты, адреса, контакты и геолокацию.</li>
+          <li><strong>Конфиденциальность переписки:</strong> в групповых чатах бот реагирует только на адресованные ему команды и не сохраняет обычные сообщения участников.</li>
+          <li><strong>Никакой продажи данных:</strong> ваши данные не продаются, не сдаются в аренду и не передаются рекламным сетям или сторонним брокерам.</li>
+          <li><strong>Прозрачные условия:</strong> обработка данных ведётся исключительно для работы игрового функционала, рейтингов, уведомлений и защиты от нарушений; индивидуальная выгрузка или удаление данных по запросу не предусмотрены.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="Оглавление">
+        <h2 class="toc-title">Содержание документа</h2>
+        <ol class="toc-list">
+          <li><a href="#sec-1"><span class="toc-num">01</span><span>Общие положения и согласие</span></a></li>
+          <li><a href="#sec-2"><span class="toc-num">02</span><span>Какие данные мы собираем</span></a></li>
+          <li><a href="#sec-3"><span class="toc-num">03</span><span>Какие данные мы НЕ собираем</span></a></li>
+          <li><a href="#sec-4"><span class="toc-num">04</span><span>Цели и основания обработки</span></a></li>
+          <li><a href="#sec-5"><span class="toc-num">05</span><span>Работа бота в групповых чатах</span></a></li>
+          <li><a href="#sec-6"><span class="toc-num">06</span><span>Публичные и видимые данные</span></a></li>
+          <li><a href="#sec-7"><span class="toc-num">07</span><span>Безопасность, античит и модерация</span></a></li>
+          <li><a href="#sec-8"><span class="toc-num">08</span><span>Рассылки и уведомления</span></a></li>
+          <li><a href="#sec-9"><span class="toc-num">09</span><span>Хранение и сроки обработки данных</span></a></li>
+          <li><a href="#sec-10"><span class="toc-num">10</span><span>Передача данных третьим лицам</span></a></li>
+          <li><a href="#sec-11"><span class="toc-num">11</span><span>Меры защиты информации</span></a></li>
+          <li><a href="#sec-12"><span class="toc-num">12</span><span>Права и ограничения пользователя</span></a></li>
+          <li><a href="#sec-13"><span class="toc-num">13</span><span>Возрастные ограничения</span></a></li>
+          <li><a href="#sec-14"><span class="toc-num">14</span><span>Изменение политики и контакты</span></a></li>
+        </ol>
+      </nav>
+
+      <article id="policy-content">
+        <section class="policy-section" id="sec-1">
+          <div class="section-heading">
+            <span class="section-num">01</span>
+            <h2>Общие положения и согласие</h2>
+          </div>
+          <p><span class="clause-num">1.1.</span> Настоящая Политика конфиденциальности (далее — «Политика») регулирует порядок сбора, хранения, использования, защиты и удаления информации о пользователях Telegram-бота <strong>КотоБот</strong> (имя пользователя: <code>@loveCatsMeow_bot</code>, далее — «Бот», «Проект»), а также связанного с ним Telegram Mini App.</p>
+          <p><span class="clause-num">1.2.</span> Начиная взаимодействие с Ботом (отправляя команду <code>/start</code>, любую иную команду, текстовый алиас или нажимая интерактивные кнопки в личных сообщениях или групповых чатах), вы подтверждаете, что ознакомились с настоящей Политикой и даёте согласие на обработку указанных в ней данных на изложенных условиях.</p>
+          <p><span class="clause-num">1.3.</span> Если вы не согласны с условиями настоящей Политики, пожалуйста, прекратите использование Бота.</p>
+          <p><span class="clause-num">1.4.</span> КотоБот является независимым развлекательным проектом и не аффилирован с Telegram Messenger Inc. Обработка данных со стороны мессенджера Telegram регулируется собственной Политикой конфиденциальности Telegram.</p>
+        </section>
+
+        <section class="policy-section" id="sec-2">
+          <div class="section-heading">
+            <span class="section-num">02</span>
+            <h2>Какие данные мы собираем</h2>
+          </div>
+          <p><span class="clause-num">2.1.</span> Мы придерживаемся принципа минимизации данных и сохраняем только ту информацию, которая технически необходима для работы игровых механик, рейтингов, защиты от злоупотреблений и администрирования.</p>
+
+          <h3>2.2. Данные, поступающие из Telegram API</h3>
+          <ul>
+            <li><strong>Числовой идентификатор пользователя (Telegram User ID)</strong> — уникальный постоянный ключ для привязки вашего игрового профиля, коллекции и настроек.</li>
+            <li><strong>Имя пользователя (<code>@username</code>)</strong> — если оно указано в вашем профиле Telegram; используется для отображения и поиска профиля, упоминаний в РП-командах и администрирования.</li>
+            <li><strong>Имя и фамилия (<code>first_name</code>, <code>last_name</code>)</strong> — как они переданы Telegram при вашем обращении к Боту; используются для обращения к вам и отображения профиля при отсутствии кастомного ника.</li>
+          </ul>
+
+          <h3>2.3. Игровые и профильные данные</h3>
+          <ul>
+            <li><strong>Профиль и оформление:</strong> установленный вами кастомный никнейм, обложка профиля, игровая роль, уровень, накопленный опыт, дата регистрации и дата последней активности.</li>
+            <li><strong>Коллекция и инвентарь:</strong> пойманные карточки котиков (идентификаторы, редкость, время получения), зелья, бустеры, активные эффекты и награды.</li>
+            <li><strong>Экономика и сделки:</strong> баланс игровой валюты (монет), история выставленных и завершённых лотов на маркете, переводы монет между игроками.</li>
+            <li><strong>Игровая активность:</strong> ежедневные серии (стрики), выполненные и текущие квесты, полученные достижения, история и статистика игр в казино, рейтинговые показатели.</li>
+            <li><strong>Социальные механики:</strong> данные об активном игровом браке (идентификатор партнёра, дата заключения, накопленные очки любви) и статистике взаимодействий.</li>
+          </ul>
+
+          <h3>2.4. Технические данные, безопасность и настройки</h3>
+          <ul>
+            <li><strong>Настройки пользователя:</strong> персональные игровые фильтры и параметры отображения профиля и коллекции.</li>
+            <li><strong>Сведения о модерации и ограничениях:</strong> записи о предупреждениях, блокировках (срок и причина), режиме игнора, запретах смены ника, РП-команд или казино, а также флагах скрытия профиля из общих рейтингов и рейтинга казино.</li>
+            <li><strong>Журналы антиспама и античита:</strong> временные метки команд и нажатий, технические маркеры прохождения проверки капчей, журналы действий для расследования багов, сбоев и нарушений правил.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="sec-3">
+          <div class="section-heading">
+            <span class="section-num">03</span>
+            <h2>Какие данные мы НЕ собираем</h2>
+          </div>
+          <p><span class="clause-num">3.1.</span> КотоБот <strong>не запрашивает, не собирает и не хранит</strong> следующие категории данных:</p>
+          <ul>
+            <li>номер мобильного телефона и список контактов вашей адресной книги;</li>
+            <li>адрес электронной почты, почтовый адрес и точные координаты геолокации;</li>
+            <li>паспортные данные, ИНН, СНИЛС и любые иные документы, удостоверяющие личность;</li>
+            <li>реквизиты банковских карт, счетов, электронных кошельков и платёжные пароли;</li>
+            <li>личные переписки в Telegram и обычные сообщения в групповых чатах, не являющиеся командами Бота;</li>
+            <li>биометрические данные, сведения о состоянии здоровья, политических, религиозных или иных убеждениях;</li>
+            <li>рекламные файлы cookie и трекеры (данная веб-страница сохраняет локально в вашем браузере только выбранную тему оформления и размер шрифта и не использует рекламные счётчики).</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="sec-4">
+          <div class="section-heading">
+            <span class="section-num">04</span>
+            <h2>Цели и основания обработки</h2>
+          </div>
+          <p><span class="clause-num">4.1.</span> Обработка данных осуществляется на основании вашего согласия (акцепт при начале работы с Ботом) и необходимости исполнения игрового функционала исключительно для следующих целей:</p>
+          <ul>
+            <li>создание, сохранение и восстановление вашего игрового профиля, коллекции котиков, баланса, достижений и браков;</li>
+            <li>корректная работа команд, кнопок, маркета, переводов, квестов, казино, ролевых команд и рейтингов;</li>
+            <li>предотвращение автоматизации (скриптов, юзерботов, автокликеров), мультиаккаунтинга, флуда, накрутки и использования ошибок бота;</li>
+            <li>применение мер модерации, рассмотрение обращений и обжалований пользователей;</li>
+            <li>диагностика технических сбоев, резервное копирование базы данных и улучшение стабильности работы Бота;</li>
+            <li>направление уведомлений, новостей об обновлениях, игровых событиях и технических работах.</li>
+          </ul>
+          <p><span class="clause-num">4.2.</span> Ваши данные никогда не используются для профилирования в рекламных целях или таргетированной рекламы.</p>
+        </section>
+
+        <section class="policy-section" id="sec-5">
+          <div class="section-heading">
+            <span class="section-num">05</span>
+            <h2>Работа бота в групповых чатах</h2>
+          </div>
+          <p><span class="clause-num">5.1.</span> При добавлении КотоБота в групповой чат в базе данных (<code>bot_groups</code>) сохраняются только служебные метаданные группы:</p>
+          <ul>
+            <li>числовой идентификатор чата (<code>chat_id</code>);</li>
+            <li>название группы, её публичный <code>@username</code> (если имеется) и тип чата;</li>
+            <li>локальные настройки Бота для данного чата (включение или отключение отдельных модулей: кулдауны, РП-команды, переводы, казино и т. д.).</li>
+          </ul>
+          <p><span class="clause-num">5.2.</span> Бот обрабатывает исключительно сообщения, содержащие команды или обращения к Боту, а также нажатия на его интерактивные кнопки. Обычное общение участников группы не логируется, не анализируется и не сохраняется в базе данных.</p>
+          <p><span class="clause-num">5.3.</span> Администраторы группы в любой момент могут удалить Бота из чата средствами Telegram, после чего Бот полностью теряет доступ к событиям этого чата.</p>
+        </section>
+
+        <section class="policy-section" id="sec-6">
+          <div class="section-heading">
+            <span class="section-num">06</span>
+            <h2>Публичные и видимые данные</h2>
+          </div>
+          <p><span class="clause-num">6.1.</span> В силу игровой и социальной природы КотоБота часть вашего игрового профиля видна другим пользователям Бота и участникам общих групповых чатов:</p>
+          <ul>
+            <li>ваш игровой никнейм (или имя из Telegram, если кастомный ник не задан), роль и обложка профиля;</li>
+            <li>игровые показатели в общих таблицах лидеров (количество карточек, уровень, баланс, показатели казино, рейтинг браков), если профиль не скрыт администрацией;</li>
+            <li>выставленные вами лоты на внутриигровом маркете и информация об активном игровом браке;</li>
+            <li>текст публичных ответов Бота на ваши команды в групповых чатах (включая РП-команды и переводы).</li>
+          </ul>
+          <p><span class="clause-num">6.2.</span> Пожалуйста, не указывайте в кастомном никнейме свои реальные фамилию, телефон, адрес или иные конфиденциальные сведения, которые вы не хотите делать видимыми другим игрокам.</p>
+        </section>
+
+        <section class="policy-section" id="sec-7">
+          <div class="section-heading">
+            <span class="section-num">07</span>
+            <h2>Безопасность, античит и модерация</h2>
+          </div>
+          <p><span class="clause-num">7.1.</span> Для обеспечения честной игры и стабильной работы сервера Бот использует автоматические механизмы защиты от флуда, спама и автоматизации (ограничение частоты запросов, проверку капчей, фиксацию аномальной активности).</p>
+          <p><span class="clause-num">7.2.</span> При нарушении правил (<code>/rules</code>) администрация вправе применять предусмотренные меры (предупреждение, сброс и запрет ника, запрет на РП или казино, скрытие из рейтингов, списание нечестно полученных ресурсов, режим игнора или блокировку) и фиксировать факт и основание таких мер в служебном журнале.</p>
+          <p><span class="clause-num">7.3.</span> Доступ к административным инструментам и служебным журналам имеют исключительно уполномоченные администраторы проекта.</p>
+        </section>
+
+        <section class="policy-section" id="sec-8">
+          <div class="section-heading">
+            <span class="section-num">08</span>
+            <h2>Рассылки и уведомления</h2>
+          </div>
+          <p><span class="clause-num">8.1.</span> Бот может направлять в личные сообщения или подключённые группы новости об обновлениях, игровых событиях, технических работах, а также индивидуальные сообщения от администрации по вопросам вашего профиля или обращения.</p>
+          <p><span class="clause-num">8.2.</span> Получение информационных и служебных уведомлений является неотъемлемой частью работы КотоБота. Возможность выборочного отключения рассылок внутри Бота не предусмотрена.</p>
+        </section>
+
+        <section class="policy-section" id="sec-9">
+          <div class="section-heading">
+            <span class="section-num">09</span>
+            <h2>Хранение и сроки обработки данных</h2>
+          </div>
+          <p><span class="clause-num">9.1.</span> Все данные хранятся на защищённом сервере проекта в базе данных и резервных копиях в течение срока, необходимого для заявленных целей обработки:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Категория данных</th>
+                  <th>Срок хранения</th>
+                  <th>Условия удаления</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Игровой профиль, коллекция, баланс, достижения, браки</td>
+                  <td>Весь период существования аккаунта в Боте</td>
+                  <td>Хранятся до закрытия проекта либо до плановой очистки по решению администрации</td>
+                </tr>
+                <tr>
+                  <td>Настройки и метаданные групповых чатов</td>
+                  <td>На время работы Бота в группе</td>
+                  <td>Очищаются при плановой очистке неактивных чатов или по решению администрации проекта</td>
+                </tr>
+                <tr>
+                  <td>Временные антиспам-метки и состояние капчи</td>
+                  <td>От нескольких минут до нескольких суток</td>
+                  <td>Перезаписываются или очищаются автоматически</td>
+                </tr>
+                <tr>
+                  <td>Записи о блокировках, игноре и серьёзных нарушениях</td>
+                  <td>На срок действия ограничения и период защиты от обхода наказаний</td>
+                  <td>Могут сохраняться в минимальном объёме (Telegram ID и статус ограничения) для предотвращения повторных нарушений</td>
+                </tr>
+                <tr>
+                  <td>Резервные копии базы данных</td>
+                  <td>Ограниченный ротационный цикл</td>
+                  <td>Автоматически перезаписываются более новыми резервными копиями</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            <strong>Важно:</strong> сохранённые игровые и технические данные обрабатываются автоматически для поддержания целостности рейтингов, экономики и системы модерации и не подлежат индивидуальному удалению или выгрузке по запросу пользователя.
+          </div>
+        </section>
+
+        <section class="policy-section" id="sec-10">
+          <div class="section-heading">
+            <span class="section-num">10</span>
+            <h2>Передача данных третьим лицам</h2>
+          </div>
+          <p><span class="clause-num">10.1.</span> Мы <strong>не продаём, не обмениваем и не передаём</strong> ваши персональные данные третьим лицам в коммерческих или маркетинговых целях.</p>
+          <p><span class="clause-num">10.2.</span> Обмен технической информацией с внешними сторонами ограничен строго необходимыми случаями:</p>
+          <ul>
+            <li><strong>Платформа Telegram:</strong> все команды, ответы и интерфейсы Бота передаются через официальный Telegram Bot API и подчиняются правилам и политике конфиденциальности Telegram.</li>
+            <li><strong>Хостинг-инфраструктура:</strong> хранение базы данных и работа сервера осуществляются на инфраструктуре провайдера хостинга без права использования данных в собственных целях.</li>
+            <li><strong>Требования закона:</strong> раскрытие минимально необходимого объёма данных возможно только при наличии законного и обязательного к исполнению требования уполномоченного государственного органа в установленном порядке.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="sec-11">
+          <div class="section-heading">
+            <span class="section-num">11</span>
+            <h2>Меры защиты информации</h2>
+          </div>
+          <p><span class="clause-num">11.1.</span> Администрация принимает разумные технические и организационные меры для защиты хранимых данных от несанкционированного доступа, утраты, искажения или раскрытия:</p>
+          <ul>
+            <li>ограничение доступа к серверу, базе данных и административной панели только для уполномоченных лиц;</li>
+            <li>защищённый обмен данными с серверами Telegram по протоколу HTTPS/TLS;</li>
+            <li>регулярное создание резервных копий и контроль целостности базы данных;</li>
+            <li>разграничение прав доступа внутри Бота (проверка владельца интерактивных сообщений и защита административных действий).</li>
+          </ul>
+          <p><span class="clause-num">11.2.</span> Безопасность вашего аккаунта Telegram (двухфакторная аутентификация, защита устройства и сессий) находится в зоне ответственности самого пользователя.</p>
+        </section>
+
+        <section class="policy-section" id="sec-12">
+          <div class="section-heading">
+            <span class="section-num">12</span>
+            <h2>Права и ограничения пользователя</h2>
+          </div>
+          <p><span class="clause-num">12.1.</span> В рамках использования КотоБота вы вправе:</p>
+          <ul>
+            <li><strong>Настраивать профиль:</strong> самостоятельно изменять игровой никнейм, обложку профиля и игровые фильтры через интерфейс Бота (при отсутствии действующих ограничений).</li>
+            <li><strong>Обращаться по техническим вопросам:</strong> сообщать администрации о технических ошибках, некорректном отображении игровых данных или спорных ситуациях с модерацией.</li>
+            <li><strong>Прекратить использование:</strong> в любой момент прекратить взаимодействие с Ботом.</li>
+          </ul>
+          <p><span class="clause-num">12.2.</span> В связи с особенностями архитектуры игрового проекта, целостностью рейтингов, экономики и системы защиты от обхода наказаний <strong>не предусмотрены</strong>: индивидуальная выгрузка или предоставление хранимых данных по запросу, удаление аккаунта или данных по запросу пользователя, а также отказ от рассылок и уведомлений Бота.</p>
+        </section>
+
+        <section class="policy-section" id="sec-13">
+          <div class="section-heading">
+            <span class="section-num">13</span>
+            <h2>Возрастные ограничения</h2>
+          </div>
+          <p><span class="clause-num">13.1.</span> В соответствии с правилами КотоБота (<code>/rules</code>), проект предназначен исключительно для пользователей, достигших <strong>18 лет</strong>.</p>
+          <p><span class="clause-num">13.2.</span> Мы не собираем намеренно данные лиц младше указанного возраста. Если вам стало известно, что Ботом пользуется несовершеннолетнее лицо без надлежащих оснований, пожалуйста, сообщите об этом администрации для принятия мер.</p>
+        </section>
+
+        <section class="policy-section" id="sec-14">
+          <div class="section-heading">
+            <span class="section-num">14</span>
+            <h2>Изменение политики и контакты</h2>
+          </div>
+          <p><span class="clause-num">14.1.</span> Администрация вправе обновлять настоящую Политику при развитии функционала Бота или изменении технических и правовых требований. Актуальная редакция всегда доступна по команде <code>/privacy</code> в Боте и по ссылке мини-приложения с указанием даты обновления в шапке документа.</p>
+          <p><span class="clause-num">14.2.</span> Продолжение использования КотоБота после публикации обновлённой редакции означает ваше согласие с внесёнными изменениями.</p>
+          <p><span class="clause-num">14.3.</span> По всем вопросам, связанным с настоящей Политикой конфиденциальности и работой сервиса, вы можете связаться с администрацией через самого бота <strong>КотоБот</strong> (<code>@loveCatsMeow_bot</code>) или официальный канал проекта.</p>
+        </section>
+      </article>
+
+      <footer class="doc-footer">
+        <span>КотоБот (@loveCatsMeow_bot)</span>
+        <span>Редакция от 11 декабря 2026 года</span>
+      </footer>
+    </div>
+  </main>
+
+  <button type="button" class="fab-top" id="fab-top" title="Наверх" aria-label="Прокрутить наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_THEME = "kotobot_privacy_theme";
+      var STORAGE_FONT = "kotobot_privacy_font_size";
+
+      /* 1. Telegram Mini App */
+      var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.disableVerticalSwipes === "function") {
+            tg.disableVerticalSwipes();
+          }
+        } catch (e) {}
+      }
+
+      /* 2. Запрет масштабирования */
+      ["gesturestart", "gesturechange", "gestureend"].forEach(function (evt) {
+        document.addEventListener(evt, function (e) { e.preventDefault(); }, { passive: false });
+      });
+
+      document.addEventListener("wheel", function (e) {
+        if (e.ctrlKey || e.metaKey) e.preventDefault();
+      }, { passive: false });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")) {
+          e.preventDefault();
+        }
+      });
+
+      /* 3. Переключение темы (по умолчанию светлая, сохраняется в localStorage) */
+      var btnTheme = document.getElementById("btn-theme-toggle");
+
+      function syncTelegramColors(theme) {
+        if (!tg) return;
+        try {
+          if (typeof tg.setHeaderColor === "function") {
+            tg.setHeaderColor(theme === "dark" ? "#121824" : "#ffffff");
+          }
+          if (typeof tg.setBackgroundColor === "function") {
+            tg.setBackgroundColor(theme === "dark" ? "#0b0f17" : "#f4f6fa");
+          }
+        } catch (e) {}
+      }
+
+      function applyTheme(theme, persist) {
+        var valid = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", valid);
+        btnTheme.setAttribute("title", valid === "dark" ? "Переключить на светлую тему" : "Переключить на тёмную тему");
+        syncTelegramColors(valid);
+        if (persist) {
+          try { localStorage.setItem(STORAGE_THEME, valid); } catch (e) {}
+        }
+      }
+
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+
+      btnTheme.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark", true);
+      });
+
+      /* 4. Поповер размера шрифта (сохраняется в localStorage) */
+      var btnFont = document.getElementById("btn-font-toggle");
+      var fontPopover = document.getElementById("font-popover");
+      var fontSlider = document.getElementById("font-slider");
+      var fontValue = document.getElementById("font-value");
+
+      function setFontOpen(isOpen) {
+        fontPopover.classList.toggle("open", isOpen);
+        btnFont.classList.toggle("active", isOpen);
+        btnFont.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
+
+      function applyFontSize(px, persist) {
+        var clamped = Math.max(13, Math.min(21, parseInt(px, 10) || 15));
+        document.documentElement.style.setProperty("--doc-font-size", clamped + "px");
+        fontSlider.value = String(clamped);
+        fontValue.textContent = clamped + " px";
+        if (persist) {
+          try { localStorage.setItem(STORAGE_FONT, String(clamped)); } catch (e) {}
+        }
+      }
+
+      var initialFont = 15;
+      try {
+        var storedFont = parseInt(localStorage.getItem(STORAGE_FONT), 10);
+        if (!isNaN(storedFont) && storedFont >= 13 && storedFont <= 21) initialFont = storedFont;
+      } catch (e) {}
+      applyFontSize(initialFont, false);
+
+      btnFont.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = !fontPopover.classList.contains("open");
+        if (willOpen) setSearchOpen(false);
+        setFontOpen(willOpen);
+      });
+
+      fontPopover.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      fontSlider.addEventListener("input", function () {
+        applyFontSize(fontSlider.value, true);
+      });
+
+      document.addEventListener("click", function () {
+        if (fontPopover.classList.contains("open")) setFontOpen(false);
+      });
+
+      /* 5. Выдвижной живой поиск */
+      var btnSearchToggle = document.getElementById("btn-search-toggle");
+      var searchDrawer = document.getElementById("search-drawer");
+      var searchNav = document.getElementById("search-nav");
+      var input = document.getElementById("search-input");
+      var btnClear = document.getElementById("btn-clear");
+      var btnPrev = document.getElementById("btn-prev");
+      var btnNext = document.getElementById("btn-next");
+      var countEl = document.getElementById("search-count");
+      var contentRoot = document.getElementById("policy-content");
+
+      var marks = [];
+      var currentIdx = -1;
+
+      function setSearchOpen(isOpen) {
+        searchDrawer.classList.toggle("open", isOpen);
+        btnSearchToggle.classList.toggle("active", isOpen);
+        btnSearchToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if (isOpen) {
+          setTimeout(function () { input.focus(); }, 60);
+        }
+      }
+
+      btnSearchToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = !searchDrawer.classList.contains("open");
+        if (willOpen) setFontOpen(false);
+        setSearchOpen(willOpen);
+      });
+
+      function clearHighlights() {
+        var existing = contentRoot.querySelectorAll("mark.hl");
+        for (var i = 0; i < existing.length; i++) {
+          var mark = existing[i];
+          var parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        }
+        marks = [];
+        currentIdx = -1;
+      }
+
+      function updateSearchUI(query) {
+        var hasQuery = query.length > 0;
+        btnClear.classList.toggle("visible", hasQuery);
+        searchNav.classList.toggle("visible", hasQuery);
+
+        if (!hasQuery) {
+          countEl.textContent = "";
+          countEl.classList.remove("not-found");
+          btnPrev.disabled = true;
+          btnNext.disabled = true;
+          return;
+        }
+
+        if (marks.length === 0) {
+          countEl.textContent = "0 / 0";
+          countEl.classList.add("not-found");
+          btnPrev.disabled = true;
+          btnNext.disabled = true;
+        } else {
+          countEl.textContent = (currentIdx + 1) + " / " + marks.length;
+          countEl.classList.remove("not-found");
+          btnPrev.disabled = marks.length < 2;
+          btnNext.disabled = marks.length < 2;
+        }
+      }
+
+      function setActiveMatch(index, shouldScroll) {
+        if (!marks.length) return;
+        if (currentIdx >= 0 && marks[currentIdx]) {
+          marks[currentIdx].classList.remove("hl-active");
+        }
+        currentIdx = (index + marks.length) % marks.length;
+        var active = marks[currentIdx];
+        active.classList.add("hl-active");
+        countEl.textContent = (currentIdx + 1) + " / " + marks.length;
+
+        /* Гарантируем видимость секции при переходе из поиска */
+        var sec = active.closest(".policy-section");
+        if (sec) {
+          sec.classList.remove("reveal-pending");
+          sec.classList.add("revealed");
+        }
+
+        if (shouldScroll) {
+          var topbar = document.querySelector(".topbar");
+          var offset = topbar ? topbar.offsetHeight + 18 : 110;
+          var rect = active.getBoundingClientRect();
+          var targetY = window.pageYOffset + rect.top - offset;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+        }
+      }
+
+      function runSearch() {
+        var query = input.value.trim();
+        clearHighlights();
+
+        if (!query) {
+          updateSearchUI("");
+          return;
+        }
+
+        var lowerQuery = query.toLowerCase();
+        var qLen = lowerQuery.length;
+
+        var walker = document.createTreeWalker(
+          contentRoot,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode: function (node) {
+              if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              var p = node.parentNode;
+              if (p && (p.nodeName === "SCRIPT" || p.nodeName === "STYLE" || p.nodeName === "MARK")) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          },
+          false
+        );
+
+        var textNodes = [];
+        var n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue.toLowerCase().indexOf(lowerQuery) !== -1) textNodes.push(n);
+        }
+
+        for (var i = 0; i < textNodes.length; i++) {
+          var textNode = textNodes[i];
+          var text = textNode.nodeValue;
+          var lowerText = text.toLowerCase();
+          var frag = document.createDocumentFragment();
+          var lastPos = 0;
+          var pos;
+
+          while ((pos = lowerText.indexOf(lowerQuery, lastPos)) !== -1) {
+            if (pos > lastPos) frag.appendChild(document.createTextNode(text.slice(lastPos, pos)));
+            var mark = document.createElement("mark");
+            mark.className = "hl";
+            mark.textContent = text.slice(pos, pos + qLen);
+            frag.appendChild(mark);
+            marks.push(mark);
+            lastPos = pos + qLen;
+          }
+
+          if (lastPos < text.length) frag.appendChild(document.createTextNode(text.slice(lastPos)));
+          if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+        }
+
+        if (marks.length > 0) setActiveMatch(0, true);
+        updateSearchUI(query);
+      }
+
+      var searchTimer = null;
+      input.addEventListener("input", function () {
+        if (searchTimer) clearTimeout(searchTimer);
+        searchTimer = setTimeout(runSearch, 110);
+      });
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (marks.length > 0) setActiveMatch(e.shiftKey ? currentIdx - 1 : currentIdx + 1, true);
+        } else if (e.key === "Escape") {
+          input.value = "";
+          runSearch();
+          setSearchOpen(false);
+          input.blur();
+        }
+      });
+
+      btnClear.addEventListener("click", function () {
+        input.value = "";
+        runSearch();
+        input.focus();
+      });
+
+      btnPrev.addEventListener("click", function () {
+        if (marks.length > 0) setActiveMatch(currentIdx - 1, true);
+      });
+
+      btnNext.addEventListener("click", function () {
+        if (marks.length > 0) setActiveMatch(currentIdx + 1, true);
+      });
+
+      /* 6. Прогресс чтения, кнопка «Наверх» и плавное появление секций */
+      var progressEl = document.getElementById("read-progress");
+      var fabTop = document.getElementById("fab-top");
+
+      function onScroll() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        progressEl.style.width = pct.toFixed(2) + "%";
+        fabTop.classList.toggle("visible", scrollTop > 280);
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      fabTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("brand-top").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* Плавное появление разделов при прокрутке */
+      var sections = document.querySelectorAll(".policy-section");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.remove("reveal-pending");
+              entries[i].target.classList.add("revealed");
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.04, rootMargin: "0px 0px -30px 0px" });
+
+        for (var j = 0; j < sections.length; j++) {
+          var rect = sections[j].getBoundingClientRect();
+          if (rect.top > window.innerHeight) {
+            sections[j].classList.add("reveal-pending");
+          }
+          observer.observe(sections[j]);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
